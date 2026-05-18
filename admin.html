@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin – Fan Messages</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: #0b0b0b;
+      color: white;
+      font-family: Arial, sans-serif;
+      padding: 40px;
+    }
+    h1 {
+      color: #00eaff;
+    }
+    .card {
+      background: #111;
+      border: 1px solid #00eaff33;
+      padding: 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .name {
+      color: #ffd700;
+      font-weight: bold;
+    }
+    .date {
+      font-size: 12px;
+      opacity: 0.6;
+    }
+    body {
+  background: #0b0b0b;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 40px;
+  max-width: 900px;
+  margin: auto;
+}
+@media (max-width: 600px) {
+  body {
+    padding: 16px;
+  }
+
+  h1 {
+    font-size: 22px;
+    text-align: center;
+  }
+
+  .card {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .name {
+    font-size: 15px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <h1>Fan Messages (Admin)</h1>
+  <div id="messages"></div>
+
+  <script>
+    fetch("https://lewis-hamilton-proj.onrender.com/api/messages")
+      .then(res => res.json())
+      .then(data => {
+        const container = document.getElementById("messages");
+
+        if (data.length === 0) {
+          container.innerHTML = "<p>No messages yet.</p>";
+          return;
+        }
+
+        data.reverse().forEach(msg => {
+          const div = document.createElement("div");
+          div.className = "card";
+          div.innerHTML = `
+            <div class="name">${msg.name}</div>
+            <p>${msg.message}</p>
+            <div class="date">${new Date(msg.createdAt).toLocaleString()}</div>
+          `;
+          container.appendChild(div);
+        });
+      })
+      .catch(err => {
+        console.error(err);
+        alert("Failed to load messages");
+      });
+  </script>
+  
+</body>
+</html>
